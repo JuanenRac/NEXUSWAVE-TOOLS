@@ -10,6 +10,8 @@
   ],
   "deployment_target": "Development or service computer",
   "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
   "family": "Tools",
   "parent": null,
   "native_version": "0.0.1",

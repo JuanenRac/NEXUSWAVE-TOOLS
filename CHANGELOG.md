@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The project manifest states its level of evidence (`evidence`: `none`, nothing has been shown to work on a bench or in use) and whether the repository depends on hardware (`hardware_bound`: `false`).
+
 ### Changed
 
 - README (eight languages): NEXUSWAVE-UPDATER added to the related repositories.
