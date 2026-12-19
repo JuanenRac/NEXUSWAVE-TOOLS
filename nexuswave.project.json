@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "NEXUSWAVE",
+  "name": "NEXUSWAVE-TOOLS",
+  "version": "0.0.1",
+  "role": "Test, diagnosis, configuration and maintenance utilities",
+  "stack": "Python 3 command line",
+  "technologies": [
+    "Python"
+  ],
+  "deployment_target": "Development or service computer",
+  "maturity": "scaffolding",
+  "family": "Tools",
+  "parent": null,
+  "native_version": "0.0.1",
+  "build": "python -m unittest discover -s tests",
+  "notes": "Repository skeleton. Nothing has been tried on real hardware."
+}

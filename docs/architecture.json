@@ -1,0 +1,14 @@
+{
+  "inputs": [
+    "Service technician"
+  ],
+  "repository": "NEXUSWAVE-TOOLS",
+  "modules": [
+    "Manifest report",
+    "Configuration check",
+    "Command line"
+  ],
+  "outputs": [
+    "Repositories and nodes"
+  ]
+}
