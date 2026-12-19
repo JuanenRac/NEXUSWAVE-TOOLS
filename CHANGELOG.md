@@ -7,6 +7,8 @@
 ### Changed
 
 - README (eight languages): NEXUSWAVE-UPDATER added to the related repositories.
+- The shared validator requires `evidence` and `hardware_bound` in the project manifest.
+- The workflows use the newer pinned versions of the actions they call.
 
 ## [0.0.1]
 
