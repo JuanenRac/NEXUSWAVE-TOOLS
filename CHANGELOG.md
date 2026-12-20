@@ -6,6 +6,7 @@
 
 ### Changed
 
+- The banner has the same composition as in the sister ecosystem: the emblem on the left, the name, the group and the technologies.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): NEXUSWAVE-UPDATER added to the related repositories.
 - The shared validator requires `evidence` and `hardware_bound` in the project manifest.
