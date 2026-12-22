@@ -39,6 +39,8 @@ def check_manifest(repo: Path, config: dict[str, Any]) -> list[str]:
         manifest = json.loads((repo / "nexuswave.project.json").read_text(encoding="utf-8"))
     except FileNotFoundError:
         return [f"{label}: nexuswave.project.json is missing"]
+    except (OSError, UnicodeDecodeError):
+        return [f"{label}: manifest cannot be read"]
     except json.JSONDecodeError as error:
         return [f"{label}: manifest is not valid JSON ({error.msg})"]
     if not isinstance(manifest, dict):
@@ -56,7 +58,11 @@ def check_manifest(repo: Path, config: dict[str, Any]) -> list[str]:
         problems.append(f"{label}: hardware_bound must be true or false")
     if manifest.get("version") != manifest.get("native_version") and "native_version" in manifest:
         problems.append(f"{label}: version {manifest.get('version')!r} differs from native_version {manifest['native_version']!r}")
-    declared = declared_version(repo, config["version_files"])
+    try:
+        declared = declared_version(repo, config["version_files"])
+    except (OSError, UnicodeDecodeError):
+        problems.append(f"{label}: a packaging file cannot be read")
+        return problems
     if declared and "version" in manifest and declared[1] != manifest["version"]:
         problems.append(f"{label}: {declared[0]} says {declared[1]} but the manifest says {manifest['version']}")
     return problems
