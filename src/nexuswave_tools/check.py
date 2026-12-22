@@ -40,13 +40,15 @@ def check_manifest(repo: Path, config: dict[str, Any]) -> list[str]:
         return [f"{label}: nexuswave.project.json is missing"]
     except json.JSONDecodeError as error:
         return [f"{label}: manifest is not valid JSON ({error.msg})"]
+    if not isinstance(manifest, dict):
+        return [f"{label}: manifest is not a JSON object"]
     problems = [f"{label}: key {key!r} is missing" for key in config["required_keys"] if key not in manifest]
     evidence, maturity = manifest.get("evidence"), manifest.get("maturity")
     if evidence is not None and evidence not in config["evidence_levels"]:
         problems.append(f"{label}: evidence {evidence!r} is not a known level")
     if maturity is not None and maturity not in config["maturity_levels"]:
         problems.append(f"{label}: maturity {maturity!r} is not a known level")
-    allowed = config["evidence_allowed_by_maturity"].get(maturity)
+    allowed = config["evidence_allowed_by_maturity"].get(maturity if isinstance(maturity, str) else None)
     if allowed is not None and evidence is not None and evidence not in allowed:
         problems.append(f"{label}: evidence {evidence!r} is not allowed at maturity {maturity!r}")
     if "hardware_bound" in manifest and not isinstance(manifest["hardware_bound"], bool):
