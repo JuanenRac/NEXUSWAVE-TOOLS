@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Tests of the limits of the checks and of the report: version declarations, malformed and non-object manifests, every evidence and maturity pair, folder scanning and the command line.
+- Fixed: a manifest that is not a JSON object, or whose `maturity` is a list or an object, made the `check` command stop with an error; it is now reported as a problem.
 - README (eight languages) regenerated from the shared source: the overview now states the check command for the project manifests.
 - New `check` command: consistency checks of the project manifests of the repositories in a folder (required keys, evidence and maturity levels, evidence allowed per maturity, boolean `hardware_bound`, version equal to `native_version` and to the packaging file).
 - The rules of the checks are read from the new `config/checks.json` file, or from the file given with `--config`.
