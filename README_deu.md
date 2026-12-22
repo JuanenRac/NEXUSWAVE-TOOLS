@@ -39,6 +39,14 @@ NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, u
 
 Kommandozeilenwerkzeuge für Test, Diagnose, Konfiguration und Wartung sowie gemeinsame Release-Hilfen. Heute berichten sie Manifest und Version jedes Repositorys. Außerdem gibt es einen Prüfbefehl für die Konsistenz der Projektmanifeste der Repositorys in einem Ordner (Pflichtschlüssel, Nachweis- und Reifegrade, boolesches Hardware-Kennzeichen, Version gleich der in der Paketierungsdatei), mit Regeln aus einer Konfigurationsdatei.
 
+## Bildschirmfotos
+
+<p align="center">
+  <img src="docs/screenshots/tools-report.png" alt="Echte Ausgabe von Bericht und Prüfung über die Repositorys der Familie." width="100%">
+</p>
+
+<p align="center"><em>Echte Ausgabe von Bericht und Prüfung über die Repositorys der Familie.</em></p>
+
 ## Projektstatus
 
 🟢 Fertig und geprüft · 🟡 Funktioniert mit bekannten Grenzen · 🟠 Teilweise oder ungeprüft · 🔴 Nicht vorhanden

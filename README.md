@@ -39,6 +39,14 @@ NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, proc
 
 Command line utilities for testing, diagnosis, configuration and maintenance, and shared release helpers. Today it reports the manifest and version of each repository. It also has a check command for the consistency of the project manifests of the repositories in a folder (required keys, evidence and maturity levels, boolean hardware flag, version equal to the packaging file), with the rules read from a configuration file.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/tools-report.png" alt="Real output of the report and the check over the repositories of the family." width="100%">
+</p>
+
+<p align="center"><em>Real output of the report and the check over the repositories of the family.</em></p>
+
 ## Project status
 
 🟢 Done and verified · 🟡 Works, with known limits · 🟠 Partly done or not verified yet · 🔴 Not done
