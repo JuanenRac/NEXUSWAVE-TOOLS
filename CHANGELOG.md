@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- New `sign` command: one step for the releases of NEXUSWAVE-SERVER, NEXUSWAVE-STUDIO and NEXUSWAVE-HMI-LOCAL. It takes a run of the build workflow (a number, `latest` or a folder), checks the hashes and the attestation, signs with the signing programs of each repository, verifies every signature with the public key of the releases and prints the command that publishes. It only passes on the path of the private key and publishes nothing. Not yet used for a real release. See `docs/SIGNING.md`.
+- New `server` command: reads the health, the version and the nodes of a running NEXUSWAVE-SERVER.
 - Screenshots in the eight READMEs, taken from the running software (`docs/screenshots/`); the captions say where the data comes from. The `Screenshots` workflow of NEXUSWAVE-DOCS takes them again.
 
 ## [0.0.2] - First release
