@@ -9,7 +9,7 @@ import argparse
 from pathlib import Path
 
 from nexuswave_tools.check import CONFIG_FILE, check_folder, load_config
-from nexuswave_tools.report import collect
+from nexuswave_tools.report import collect_with_problems
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,7 +26,9 @@ def main(argv: list[str] | None = None) -> int:
         for problem in problems:
             print(problem)
         return 1 if problems else 0
-    rows = collect(Path(args.folder))
+    rows, problems = collect_with_problems(Path(args.folder))
     for name, version, maturity in rows:
         print(f"{name:40} {version:8} {maturity}")
-    return 0 if rows else 1
+    for problem in problems:
+        print(problem)
+    return 0 if rows and not problems else 1
