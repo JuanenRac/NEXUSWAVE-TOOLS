@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fixed: the manifest check stopped with an error when a manifest or a packaging file could not be read (not text, or a folder); it now names the repository in a problem line and goes on with the others.
+- Tests of the unreadable manifest and packaging files.
 - Fixed: the `report` command stopped with an error on a manifest that was not valid JSON, not an object or without `name`, `version` or `maturity`; it now prints a problem line for each one, keeps the rest and exits with an error code.
 - Fixed: the version of a minified one-line `package.json` was not detected; the key is now also found after `{` or `,`.
 - Tests of the report with broken manifests and of minified version declarations.
