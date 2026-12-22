@@ -1,0 +1,9 @@
+{
+  "required_keys": ["name", "version", "maturity", "evidence", "hardware_bound", "native_version"],
+  "evidence_levels": ["none", "simulator", "bench", "field"],
+  "maturity_levels": ["scaffolding", "alpha", "beta", "stable"],
+  "evidence_allowed_by_maturity": {
+    "scaffolding": ["none", "simulator"]
+  },
+  "version_files": ["pyproject.toml", "package.json"]
+}
