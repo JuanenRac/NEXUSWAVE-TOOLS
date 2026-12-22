@@ -39,6 +39,14 @@ NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para ge
 
 Utilidades de línea de comandos para probar, diagnosticar, configurar y mantener, y ayudas comunes de release. Hoy informa del manifiesto y la versión de cada repositorio. También tiene un comando de comprobación de la coherencia de los manifiestos de proyecto de los repositorios de una carpeta (claves obligatorias, niveles de evidencia y madurez, indicador de hardware booleano, versión igual a la del fichero de empaquetado), con las reglas leídas de un fichero de configuración.
 
+## Capturas de pantalla
+
+<p align="center">
+  <img src="docs/screenshots/tools-report.png" alt="Salida real del informe y de la comprobación sobre los repositorios de la familia." width="100%">
+</p>
+
+<p align="center"><em>Salida real del informe y de la comprobación sobre los repositorios de la familia.</em></p>
+
 ## Estado del proyecto
 
 🟢 Hecho y verificado · 🟡 Funciona, con límites conocidos · 🟠 Hecho en parte o sin verificar · 🔴 Sin hacer

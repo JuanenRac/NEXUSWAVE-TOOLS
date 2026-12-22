@@ -39,6 +39,14 @@ NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils 
 
 Des utilitaires en ligne de commande pour tester, diagnostiquer, configurer et entretenir, et des aides communes de publication. Ils indiquent aujourd'hui le manifeste et la version de chaque dépôt. Il propose aussi une commande de vérification de la cohérence des manifestes de projet des dépôts d'un dossier (clés obligatoires, niveaux de preuve et de maturité, indicateur matériel booléen, version égale à celle du fichier de paquetage), avec des règles lues dans un fichier de configuration.
 
+## Captures d'écran
+
+<p align="center">
+  <img src="docs/screenshots/tools-report.png" alt="Sortie réelle du rapport et de la vérification sur les dépôts de la famille." width="100%">
+</p>
+
+<p align="center"><em>Sortie réelle du rapport et de la vérification sur les dépôts de la famille.</em></p>
+
 ## État du projet
 
 🟢 Fait et vérifié · 🟡 Fonctionne avec des limites connues · 🟠 Partiel ou non vérifié · 🔴 Pas fait

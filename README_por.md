@@ -39,6 +39,14 @@ O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para ge
 
 Utilitários de linha de comandos para testar, diagnosticar, configurar e manter, e ajudas comuns de publicação. Hoje indicam o manifesto e a versão de cada repositório. Tem ainda um comando de verificação da coerência dos manifestos de projeto dos repositórios de uma pasta (chaves obrigatórias, níveis de evidência e de maturidade, indicador de hardware booleano, versão igual à do ficheiro de empacotamento), com as regras lidas de um ficheiro de configuração.
 
+## Capturas de ecrã
+
+<p align="center">
+  <img src="docs/screenshots/tools-report.png" alt="Saída real do relatório e da verificação sobre os repositórios da família." width="100%">
+</p>
+
+<p align="center"><em>Saída real do relatório e da verificação sobre os repositórios da família.</em></p>
+
 ## Estado do projeto
 
 🟢 Feito e verificado · 🟡 Funciona, com limites conhecidos · 🟠 Feito em parte ou por verificar · 🔴 Por fazer
