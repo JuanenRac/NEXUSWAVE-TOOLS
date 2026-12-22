@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Manual build workflow (`.github/workflows/package-build.yml`): the Python wheel, with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.
+
 - The repository structure figure lists the folders the repository has now.
 - Fixed: the manifest check stopped with an error when a manifest or a packaging file could not be read (not text, or a folder); it now names the repository in a problem line and goes on with the others.
 - Tests of the unreadable manifest and packaging files.
