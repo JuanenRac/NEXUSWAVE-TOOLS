@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**A che punto è:** la versione 0.0.1 è uno scheletro. Esiste una struttura minima con i suoi test; le funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
+**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi della catena audio, provati solo con test automatici e in simulazione; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
 
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-Utilità a riga di comando per prove, diagnostica, configurazione e manutenzione, e aiuti comuni per i rilasci. Oggi riportano manifesto e versione di ogni repository.
+Utilità a riga di comando per prove, diagnostica, configurazione e manutenzione, e aiuti comuni per i rilasci. Oggi riportano manifesto e versione di ogni repository. Ha anche un comando di verifica della coerenza dei manifesti di progetto dei repository di una cartella (chiavi obbligatorie, livelli di evidenza e di maturità, indicatore hardware booleano, versione uguale a quella del file di pacchettizzazione), con le regole lette da un file di configurazione.
 
 ## Stato del progetto
 
@@ -45,8 +45,8 @@ Utilità a riga di comando per prove, diagnostica, configurazione e manutenzione
 
 | Area | Stato | Cosa significa |
 |---|---|---|
-| Software | 🟠 | Scheletro minimo; le funzioni previste non sono scritte. |
-| Test | 🟠 | I test coprono solo lo scheletro. |
+| Software | 🟠 | Scritto in parte: lo stato della catena audio è fatto e provato in simulazione; le altre funzioni previste non sono scritte. |
+| Test | 🟠 | Test automatici con dati sintetici e sostituti; nessun apparecchio reale, nessun broker reale e nessun browser. |
 | Hardware | 🔴 | Nulla è stato eseguito su hardware reale. |
 | Documentazione | 🟠 | Otto README e prime note; crescerà con il codice. |
 

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README (eight languages) regenerated from the shared source: the overview now states the check command for the project manifests.
 - New `check` command: consistency checks of the project manifests of the repositories in a folder (required keys, evidence and maturity levels, evidence allowed per maturity, boolean `hardware_bound`, version equal to `native_version` and to the packaging file).
 - The rules of the checks are read from the new `config/checks.json` file, or from the file given with `--config`.
 - Tests of the checks and of the command, all deterministic and without hardware.
