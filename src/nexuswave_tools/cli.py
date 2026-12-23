@@ -9,6 +9,7 @@ import argparse
 import os
 from pathlib import Path
 
+from nexuswave_tools import backup
 from nexuswave_tools.check import CONFIG_FILE, check_folder, load_config
 from nexuswave_tools.report import collect_with_problems
 from nexuswave_tools.server_check import check_server
@@ -45,6 +46,31 @@ def sign(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_backup(args: argparse.Namespace) -> int:
+    try:
+        if args.action == "create":
+            count, skipped = backup.create(args.file, args.root)
+            for name in skipped:
+                print(f"left out (not a plain file): {name}")
+            print(f"{args.file}: {count} files. It holds tokens and the key of the certificate: keep it private.")
+        else:
+            entries = backup.read(args.file)
+            files = [member.name for member, content in entries if content is not None]
+            if not args.apply:
+                for name in files:
+                    print(f"  /{name}")
+                print(f"plan only: {len(files)} files would be put back, nothing was changed. Add --apply to do it.")
+                return 0
+            active = backup.running_services()
+            if active:
+                raise backup.BackupError(f"stop these services first: {' '.join(active)}")
+            print(f"{backup.restore(args.file, args.root)} files put back. Start the services again.")
+    except (backup.BackupError, OSError) as error:
+        print(f"BACKUP=FAIL {error}")
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="nexuswave-tools")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -63,7 +89,14 @@ def main(argv: list[str] | None = None) -> int:
     server = commands.add_parser("server", help="read the state of a running server")
     server.add_argument("url", nargs="?", default="http://127.0.0.1:18190")
     server.add_argument("--timeout", type=float, default=5.0)
+    keep = commands.add_parser("backup", help="keep or put back the settings and data of an installed machine")
+    keep.add_argument("action", choices=("create", "restore"))
+    keep.add_argument("file", type=Path, help="the archive")
+    keep.add_argument("--root", type=Path, default=Path("/"), help="where the folders of the machine start (default /)")
+    keep.add_argument("--apply", action="store_true", help="restore: do it; without it only the files are listed")
     args = parser.parse_args(argv)
+    if args.command == "backup":
+        return run_backup(args)
     if args.command == "sign":
         return sign(args)
     if args.command == "server":
