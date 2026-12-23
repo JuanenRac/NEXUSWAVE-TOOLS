@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS.
+
 - `check` also compares the `versionName` of Android and Wear OS builds with the manifest; those repositories were not checked before.
 - Documentation of installation, configuration, security and tests (`docs/`).
 - New `sign` command: one step for the releases of NEXUSWAVE-SERVER, NEXUSWAVE-STUDIO and NEXUSWAVE-HMI-LOCAL. It takes a run of the build workflow (a number, `latest` or a folder), checks the hashes and the attestation, signs with the signing programs of each repository, verifies every signature with the public key of the releases and prints the command that publishes. It only passes on the path of the private key and publishes nothing. Not yet used for a real release. See `docs/SIGNING.md`.

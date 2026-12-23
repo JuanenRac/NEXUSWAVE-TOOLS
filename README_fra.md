@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-Des utilitaires en ligne de commande pour tester, diagnostiquer, configurer et entretenir, et des aides communes de publication. Ils indiquent aujourd'hui le manifeste et la version de chaque dépôt. Il propose aussi une commande de vérification de la cohérence des manifestes de projet des dépôts d'un dossier (clés obligatoires, niveaux de preuve et de maturité, indicateur matériel booléen, version égale à celle du fichier de paquetage), avec des règles lues dans un fichier de configuration.
+Des utilitaires en ligne de commande pour tester, diagnostiquer, configurer et entretenir, et des aides communes de publication. Ils indiquent aujourd'hui le manifeste et la version de chaque dépôt. Il propose aussi une commande de vérification de la cohérence des manifestes de projet des dépôts d'un dossier (clés obligatoires, niveaux de preuve et de maturité, indicateur matériel booléen, version égale à celle du fichier de paquetage), avec des règles lues dans un fichier de configuration. Ils ont aussi une commande sign pour les releases du serveur, de Studio et de l'écran local, et une commande server qui lit la santé, la version et les nœuds d'un NEXUSWAVE-SERVER en marche.
 
 ## Captures d'écran
 
