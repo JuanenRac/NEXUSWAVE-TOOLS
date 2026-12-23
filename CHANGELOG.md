@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `backup create` and `backup restore` keep and put back the settings and data of an installed machine (`/opt/nexuswave/etc` and `/var/lib/nexuswave`). The archive is not encrypted and is readable by its owner only; restoring needs `--apply` and stopped services. Tried over temporary folders only.
+
 - README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS.
 
 - Fixed: the `server` command stopped with an error on an answer that was not HTTP, and on a port that is not a number; it now says that the server cannot be reached.
