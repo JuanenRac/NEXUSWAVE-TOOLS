@@ -14,7 +14,7 @@ from typing import Any
 
 CONFIG_FILE = Path(__file__).resolve().parents[2] / "config" / "checks.json"
 # A key at the start of a line, or after "{" or "," so that a minified one-line package.json is found too.
-VERSION_LINE = re.compile(r'(?:^|[{,])\s*"?version"?\s*[=:]\s*"([^"]+)"', re.MULTILINE)
+VERSION_LINE = re.compile(r'(?:^|[{,])\s*"?version(?:Name)?"?\s*[=:]\s*"([^"]+)"', re.MULTILINE)
 
 
 def load_config(path: Path = CONFIG_FILE) -> dict[str, Any]:
