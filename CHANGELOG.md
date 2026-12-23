@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS.
+
 - Fixed: the `server` command stopped with an error on an answer that was not HTTP, and on a port that is not a number; it now says that the server cannot be reached.
 - Tests of those cases and of the refusals of the `sign` command: damaged builds and signature files, a failing or missing program and the release notes.
 - `check` also compares the `versionName` of Android and Wear OS builds with the manifest; those repositories were not checked before.

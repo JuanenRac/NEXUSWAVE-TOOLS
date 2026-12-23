@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Kommandozeilenwerkzeuge für Test, Diagnose, Konfiguration und Wartung sowie gemeinsame Release-Hilfen. Heute berichten sie Manifest und Version jedes Repositorys. Außerdem gibt es einen Prüfbefehl für die Konsistenz der Projektmanifeste der Repositorys in einem Ordner (Pflichtschlüssel, Nachweis- und Reifegrade, boolesches Hardware-Kennzeichen, Version gleich der in der Paketierungsdatei), mit Regeln aus einer Konfigurationsdatei.
+Kommandozeilenwerkzeuge für Test, Diagnose, Konfiguration und Wartung sowie gemeinsame Release-Hilfen. Heute berichten sie Manifest und Version jedes Repositorys. Außerdem gibt es einen Prüfbefehl für die Konsistenz der Projektmanifeste der Repositorys in einem Ordner (Pflichtschlüssel, Nachweis- und Reifegrade, boolesches Hardware-Kennzeichen, Version gleich der in der Paketierungsdatei), mit Regeln aus einer Konfigurationsdatei. Außerdem gibt es den Befehl sign für die Releases von Server, Studio und lokalem Bildschirm sowie den Befehl server, der Zustand, Version und Knoten eines laufenden NEXUSWAVE-SERVER liest.
 
 ## Bildschirmfotos
 
