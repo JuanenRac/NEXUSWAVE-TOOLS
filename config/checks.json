@@ -5,5 +5,5 @@
   "evidence_allowed_by_maturity": {
     "scaffolding": ["none", "simulator"]
   },
-  "version_files": ["pyproject.toml", "package.json"]
+  "version_files": ["pyproject.toml", "package.json", "app/build.gradle.kts", "wear/build.gradle.kts"]
 }
