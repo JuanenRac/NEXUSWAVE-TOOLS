@@ -5,6 +5,7 @@ Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-
 
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -47,7 +48,7 @@ def check_server(base: str, token: str | None = None, timeout: float = 5.0) -> t
         error.close()
         hint = " (set NEXUSWAVE_READ_TOKEN)" if error.code == 401 else ""
         return [f"{path} answered {error.code}{hint}"], 2
-    except (urllib.error.URLError, OSError, TimeoutError):
+    except (urllib.error.URLError, OSError, TimeoutError, http.client.HTTPException):
         return [f"{path} cannot be reached"], 2
     except (ValueError, KeyError, TypeError):
         return [f"{path} answered something else than expected"], 2
