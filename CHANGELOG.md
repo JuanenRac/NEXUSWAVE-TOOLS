@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
+
 ## [0.0.3] - Release signing and checks
 
 - `backup create` and `backup restore` keep and put back the settings and data of an installed machine (`/opt/nexuswave/etc` and `/var/lib/nexuswave`). The archive is not encrypted and is readable by its owner only; restoring needs `--apply` and stopped services. Tried over temporary folders only.
