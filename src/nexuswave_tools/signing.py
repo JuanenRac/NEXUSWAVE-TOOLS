@@ -1,4 +1,4 @@
-"""NEXUSWAVE-TOOLS - the signing step of the releases of the server, Studio and the local screen, in one command.
+"""NEXUSWAVE-TOOLS - the signing step of the releases of the server, Studio, monitoring and the local screen, in one command.
 
 The signatures are made by the programs of each repository (release_sign.mjs of the server, sign_firmware.mjs of the screen).
 This module only hands them the PATH of the private key: it never opens, reads or prints it. It publishes nothing.
@@ -18,8 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 OWNER = "JuanenRac"
-COMPONENTS = ("server", "studio", "hmi-local")
-WORKFLOWS = {"server": "package-build.yml", "studio": "package-build.yml", "hmi-local": "firmware-build.yml"}
+COMPONENTS = ("server", "studio", "monitoring", "hmi-local")
+WORKFLOWS = {"server": "package-build.yml", "studio": "package-build.yml", "monitoring": "package-build.yml", "hmi-local": "firmware-build.yml"}
 SEMVER = re.compile(r"[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}")
 FILE_NAME = re.compile(r"[A-Za-z0-9._-]+")
 SUM_LINE = re.compile(r"([0-9a-f]{64}) {2}(?:\./)?([A-Za-z0-9._-]+)")
@@ -152,7 +152,7 @@ def check_build(folder: Path, component: str) -> tuple[str, str, list[str]]:
 
 
 def sign_package(repos: Path, component: str, run: str | None, folder: Path | None, key: Path, staging: Path) -> None:
-    """Server and Studio: release_sign.mjs downloads, checks and signs."""
+    """Server, Studio and monitoring: release_sign.mjs of the server downloads, checks and signs."""
     tool = script(repos, "server", "release_sign.mjs")
     source = ["--run", run] if run is not None else ["--folder", str(folder)]
     execute(["node", str(tool), "--component", component, *source, "--out", str(staging), "--key", str(key)])

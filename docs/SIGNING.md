@@ -1,10 +1,10 @@
 # Signing a release
 
-One command signs the server, Studio and the local screen. It has been tried with test builds and a throwaway key, not yet for a real release.
+One command signs the server, Studio, the monitoring service and the local screen. It has been tried with test builds and a throwaway key, not yet for a real release.
 
 ## What is needed
 
-* The clones of NEXUSWAVE-SERVER, NEXUSWAVE-STUDIO, NEXUSWAVE-HMI-LOCAL and NEXUSWAVE-TOOLS side by side, up to date (or `--repos FOLDER`).
+* The clones of NEXUSWAVE-SERVER, NEXUSWAVE-STUDIO, NEXUSWAVE-MONITORING, NEXUSWAVE-HMI-LOCAL and NEXUSWAVE-TOOLS side by side, up to date (or `--repos FOLDER`).
 * Python 3.11 or newer, Node.js 22 or newer and `gh`, signed in.
 * The private key, outside every repository. Its path goes in `NEXUSWAVE_UPDATE_KEY` or `--key`. This command never opens or prints it.
 
@@ -15,6 +15,7 @@ One command signs the server, Studio and the local screen. It has been tried wit
 ```
 gh workflow run package-build.yml --repo JuanenRac/NEXUSWAVE-SERVER
 gh workflow run package-build.yml --repo JuanenRac/NEXUSWAVE-STUDIO
+gh workflow run package-build.yml --repo JuanenRac/NEXUSWAVE-MONITORING
 gh workflow run firmware-build.yml --repo JuanenRac/NEXUSWAVE-HMI-LOCAL
 ```
 
@@ -23,7 +24,7 @@ gh workflow run firmware-build.yml --repo JuanenRac/NEXUSWAVE-HMI-LOCAL
 ```
 $env:PYTHONPATH = "src"
 $env:NEXUSWAVE_UPDATE_KEY = "C:\path\outside\nexuswave-release.pem"
-py -3 -m nexuswave_tools sign --server latest --studio latest --hmi-local latest
+py -3 -m nexuswave_tools sign --server latest --studio latest --monitoring latest --hmi-local latest
 ```
 
 3. For each repository it prints the folder with the signed files (`dist/release-X.Y.Z`) and the `gh release create` line that publishes them. Check the version and run that line.

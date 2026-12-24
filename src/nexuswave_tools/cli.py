@@ -24,7 +24,7 @@ def sign(args: argparse.Namespace) -> int:
     key = args.key or os.environ.get("NEXUSWAVE_UPDATE_KEY")
     try:
         if not sources:
-            raise SigningError("give at least one of --server, --studio and --hmi-local")
+            raise SigningError("give at least one of --server, --studio, --monitoring and --hmi-local")
         if not key:
             raise SigningError("no key file: --key or NEXUSWAVE_UPDATE_KEY")
         releases = sign_releases(sources, args.repos, Path(key), args.out, args.public_key)

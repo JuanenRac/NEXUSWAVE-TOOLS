@@ -90,6 +90,7 @@ class SigningTest(unittest.TestCase):
         write(self.repos / "NEXUSWAVE-SERVER/CHANGELOG.md", "## [Unreleased]\n\n## [1.2.3]\n\n- A thing.\n\n## [1.2.2]\n\n- Old.\n")
         self.server = build(self.base / "server", "NEXUSWAVE-SERVER", ["nexuswave-server-1.2.3.tgz"])
         self.studio = build(self.base / "studio", "NEXUSWAVE-STUDIO", ["nexuswave-studio-1.2.3.tgz"])
+        self.monitoring = build(self.base / "monitoring", "NEXUSWAVE-MONITORING", ["nexuswave-monitoring-1.2.3.tgz"])
         self.images = [f"nexuswave-hmi-local-1.2.3-jc1060-rev{n}-newpanel.bin" for n in (1, 3)]
         complete = "nexuswave-hmi-local-1.2.3-jc1060-rev1-newpanel-complete.bin"
         self.screen = build(self.base / "screen", "NEXUSWAVE-HMI-LOCAL", [*self.images, complete])
@@ -110,6 +111,12 @@ class SigningTest(unittest.TestCase):
         for release in releases:
             for name in release.files:
                 self.assertTrue((release.folder / name).is_file(), name)
+
+    def test_the_monitoring_package_is_signed_like_the_server(self):
+        release, = self.sign(sources={"monitoring": str(self.monitoring)})
+        self.assertEqual(release.repository, "NEXUSWAVE-MONITORING")
+        self.assertIn("nexuswave-monitoring-1.2.3.tgz.sig.json", release.files)
+        self.assertEqual(signing.WORKFLOWS["monitoring"], "package-build.yml")
 
     def test_the_command_prints_the_publishing_line_and_keeps_the_key_to_itself(self):
         out, printed = self.base / "out", io.StringIO()
