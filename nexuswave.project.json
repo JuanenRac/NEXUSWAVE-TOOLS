@@ -16,5 +16,5 @@
   "parent": null,
   "native_version": "0.0.3",
   "build": "python -m unittest discover -s tests",
-  "notes": "Repository skeleton. Nothing has been tried on real hardware."
+  "notes": "Command line utilities: manifest and version report, manifest consistency check, release signing and reading the health and nodes of a running server. Nothing has been tried on real hardware."
 }
