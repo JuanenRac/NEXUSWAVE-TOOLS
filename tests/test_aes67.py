@@ -21,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nexuswave_tools.aes67 import net, rtp, sap, sdp, switches
+from nexuswave_tools.aes67 import net, ptp, rtcp, rtp, sap, sdp, switches
+from nexuswave_tools.aes67.resample import Resampler
 from nexuswave_tools.aes67.receiver import JitterBuffer
 from nexuswave_tools.cli import main
 
@@ -108,6 +109,87 @@ class SdpTest(unittest.TestCase):
             self.assertIsNone(sdp.parse(text), text[:60])
         for size in range(len(AES67_SDP)):
             sdp.parse(AES67_SDP[:size])
+
+
+class DuplicatedSdpTest(unittest.TestCase):
+    def test_two_paths_are_written_and_read(self):
+        stream = sdp.Stream("239.1.2.3", 5004, 96, 24, 48000, 2, ptime_ms=1.0, name="two",
+                            second=("239.2.2.3", 5006))
+        text = sdp.build(stream, "192.168.1.5")
+        self.assertIn("a=group:DUP primary secondary\r\n", text)
+        self.assertEqual(sdp.parse(text).second, ("239.2.2.3", 5006))
+        self.assertEqual((sdp.parse(text).connection, sdp.parse(text).port), ("239.1.2.3", 5004))
+        self.assertIsNone(sdp.parse(text.replace("a=group:DUP primary secondary\r\n", "")).second)
+
+
+class PtpTest(unittest.TestCase):
+    def test_a_follower_finds_the_offset_of_a_leader(self):
+        """Simulated wire: 50 us each way, the clock of the leader 7 s ahead."""
+        ahead, wire, now = 7_000_000_000, 50_000, 1_000_000_000_000
+        leader = ptp.Leader(3, b"LEADER00", clock=lambda: 0)
+        follower = ptp.Follower(3, b"FOLLOW00")
+        for turn in range(8):
+            now += 125_000_000
+            follower.on_message(leader.announce(), now)
+            sync, sequence = leader.sync()
+            sent = now + ahead
+            follower.on_message(sync, now + wire)
+            follower.on_message(leader.follow_up(sequence, sent), now + wire)
+            request = follower.request(now + 1_000_000)
+            if request:
+                reply = leader.answer(request, now + 1_000_000 + wire + ahead)
+                follower.on_message(reply, now + 2_000_000)
+        self.assertTrue(follower.locked(now))
+        self.assertEqual((follower.offset_ns, follower.delay_ns), (ahead, wire))
+        self.assertEqual(follower.grandmaster, b"LEADER00")
+        self.assertFalse(follower.locked(now + 5_000_000_000))
+
+    def test_noise_is_ignored(self):
+        follower = ptp.Follower()
+        random.seed(2)
+        for _ in range(3000):
+            follower.on_message(random.randbytes(random.randrange(100)), 1)
+        self.assertEqual(follower.exchanges, 0)
+
+
+class RtcpTest(unittest.TestCase):
+    def test_reports_written_by_hand_and_back(self):
+        by_hand = struct.pack("!BBHIIIIII", 0x80, 200, 6, 0x11, 0xE0000000, 0x80000000, 960, 10, 2880)
+        seen = rtcp.parse(by_hand)
+        self.assertEqual((seen.kind, seen.ssrc, seen.ntp_middle), (rtcp.SENDER, 0x11, 0x00008000))
+        answer = rtcp.parse(rtcp.receiver_report(1, 0x11, 3, 5, 99, 4, seen.ntp_middle, 65536, "a"))
+        self.assertEqual((answer.kind, answer.source, answer.lost, answer.fraction_lost, answer.jitter),
+                         (rtcp.RECEIVER, 0x11, 3, 5, 4))
+        for _ in range(2000):
+            rtcp.parse(random.randbytes(random.randrange(60)))
+
+
+class DriftTest(unittest.TestCase):
+    def test_a_fast_sender_gives_fewer_frames_and_the_same_tone(self):
+        source = [round(10000 * math.sin(n / 20)) for n in range(48000)]
+        resampler = Resampler(1, 16)
+        resampler.set_drift(500.0)
+        out = []
+        for start in range(0, len(source), 48):
+            out += resampler.process(source[start:start + 48])
+        out += resampler.flush()
+        self.assertAlmostEqual(len(out), 48000 / 1.0005, delta=3)
+        for n in (100, 20000, 40000):
+            self.assertAlmostEqual(out[n], 10000 * math.sin(n * 1.0005 / 20), delta=15)
+
+
+class TwoPathTest(unittest.TestCase):
+    def test_what_one_path_loses_the_other_brings(self):
+        buffer = JitterBuffer(96, 16, 48000, 2, 4, True, True, True)
+        out = []
+        for number in range(40):
+            if number % 5 != 1:
+                out += buffer.push(hand_packet(number), number * 0.001, 0)
+            if number % 5 != 3:
+                out += buffer.push(hand_packet(number), number * 0.001, 1)
+        out += buffer.flush()
+        self.assertEqual((buffer.stats.lost, buffer.stats.duplicates, buffer.stats.redundant), (0, 0, 24))
+        self.assertEqual(len(out), 40 * 48 * 2)
 
 
 class SapTest(unittest.TestCase):
@@ -241,6 +323,43 @@ class CommandTest(unittest.TestCase):
         os.environ["NEXUSWAVE_AES67_CONFIG"] = str(file)
         self.addCleanup(lambda: os.environ.__setitem__("NEXUSWAVE_AES67_CONFIG", before) if before
                         else os.environ.pop("NEXUSWAVE_AES67_CONFIG"))
+
+    def test_two_paths_reports_and_a_common_clock(self):
+        port = free_port()
+        second = port + 10 if port < 65000 else port - 10
+        clock_port = random.randrange(20000, 60000)
+        common = ["--interface", "127.0.0.1", "--ptp", "--ptp-port", str(clock_port), "--rtcp"]
+        with tempfile.TemporaryDirectory() as folder, ptp.Clock("leader", "127.0.0.1", 0, clock_port):
+            description, sound = Path(folder) / "two.sdp", Path(folder) / "two.wav"
+            stream = sdp.Stream("127.0.0.1", port, 96, 24, 48000, 2, ptime_ms=1.0, name="two",
+                                mediaclk="direct=0", second=("127.0.0.1", second))
+            description.write_text(sdp.build(stream, "127.0.0.1"), encoding="utf-8", newline="")
+            heard = io.StringIO()
+            result: list[int] = []
+
+            def listen() -> None:
+                result.append(main(["aes67", "receive", str(description), "--seconds", "20", "--idle", "1",
+                                    "--wav", str(sound), "--link-offset", "200", *common]))
+
+            with contextlib.redirect_stdout(heard):
+                thread = threading.Thread(target=listen)
+                thread.start()
+                deadline = time.monotonic() + 10
+                while "listening" not in heard.getvalue() and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                code = main(["aes67", "send", "127.0.0.1", "--port", str(port), "--dup", "127.0.0.1",
+                             "--dup-port", str(second), "--seconds", "7", *common])
+                thread.join(30)
+            said = heard.getvalue()
+            self.assertEqual((code, result), (0, [0]), said)
+            self.assertIn("PTP followed here", said)
+            self.assertIn("sent 7000 packets", said)
+            self.assertIn("received=7000 lost=0", said)
+            self.assertIn("redundant=7000", said)
+            self.assertIn("link_offset_ms=200", said)
+            self.assertIn("receiver report: lost=0", said)
+            with wave.open(str(sound)) as out:
+                self.assertAlmostEqual(out.getnframes(), 336000, delta=200)
 
     def test_refusals(self):
         for arguments in (["send", "8.8.8.8"], ["sdp", "239.1.1.1", "--port", "80"],

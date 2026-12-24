@@ -78,3 +78,23 @@ def receiver(address: str, port: int, interface: str) -> socket.socket:
         sock.close()
         raise
     return sock
+
+
+def group_socket(group: str, port: int, interface: str) -> socket.socket:
+    """A socket that hears and sends to a multicast group on one interface: PTP (224.0.1.129) or a scoped group."""
+    local_host(interface)
+    if group != "224.0.1.129" and not is_group(group):
+        raise AddressError(f"{group} is not a group this program uses")
+    sock = sender(interface, dscp=False)
+    try:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            sock.bind((group, port))
+        except OSError:
+            sock.bind((interface, port))  # Windows does not bind to a group
+        sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP,
+                        socket.inet_aton(group) + socket.inet_aton(interface))
+    except OSError:
+        sock.close()
+        raise
+    return sock

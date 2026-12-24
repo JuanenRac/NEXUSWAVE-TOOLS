@@ -8,7 +8,7 @@
 
 `python -m nexuswave_tools sign [--server SOURCE] [--studio SOURCE] [--monitoring SOURCE] [--hmi-local SOURCE]` signs the releases; see [SIGNING.md](SIGNING.md).
 
-`python -m nexuswave_tools aes67 {switches|sdp|send|receive|discover}` handles audio over RTP in the form of AES67 (no PTP). Every feature has a switch and everything that uses the network is off as delivered; see [AES67.md](AES67.md).
+`python -m nexuswave_tools aes67 {switches|sdp|send|receive|discover|ptp}` handles audio over RTP in the form of AES67, with an optional PTP clock in software, two paths, RTCP and drift correction. Every feature has a switch and everything that uses the network is off as delivered; see [AES67.md](AES67.md).
 
 `python -m nexuswave_tools backup create FILE` keeps the settings (`/opt/nexuswave/etc`: settings, tokens, certificate and its key) and the data (`/var/lib/nexuswave`: nodes, accounts, audit log) of an installed machine; run it as root. The programs are not kept: the installer puts them back. The archive is **not encrypted** and holds secrets: it is created readable by its owner only, never over an existing file, and links are left out. For a copy that does not change while it is read, stop the services first.
 
