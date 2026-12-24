@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README (eight languages): the sections on what the repository does today and the number of automated tests are up to date.
+- CI: a push starts the workflows only on `main`, so a pull request is no longer checked twice.
 - New `aes67` commands: audio over RTP in the form of AES67 (L16 and L24, description, SAP announcement, sender, receiver with a jitter buffer and counts). No PTP. Every feature has a switch and everything that uses the network is off as delivered. Tried on the loopback only, not with AES67 equipment. See `docs/AES67.md`.
 - `aes67`: a PTPv2 clock in software (follower or leader, `ptp` command and `--ptp`), a second path (`--dup`, `a=group:DUP`), RTCP reports, a link offset measure, clock drift correction of the received audio, `discover --save`, and steadier pacing below 1 ms. Each has a switch, off as delivered. Software timestamps: not the accuracy of hardware PTP. Tried on the loopback only.
 - `sign --monitoring` signs the service package of NEXUSWAVE-MONITORING. `backup restore` also waits for the monitoring service to be stopped.

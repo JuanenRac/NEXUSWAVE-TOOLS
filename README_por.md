@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Testes | 102 (`unittest`) |
+| Testes | 127 (`unittest`) |
 
 ## Resumo
 
 O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.
 
-Utilitários de linha de comandos para testar, diagnosticar, configurar e manter, e ajudas comuns de publicação. Hoje indicam o manifesto e a versão de cada repositório. Tem ainda um comando de verificação da coerência dos manifestos de projeto dos repositórios de uma pasta (chaves obrigatórias, níveis de evidência e de maturidade, indicador de hardware booleano, versão igual à do ficheiro de empacotamento), com as regras lidas de um ficheiro de configuração. Tem ainda um comando sign para as releases do servidor, do Studio e do ecrã local, e um comando server que lê o estado de saúde, a versão e os nós de um NEXUSWAVE-SERVER em execução.
+Utilitários de linha de comandos para testar, diagnosticar, configurar e manter, e ajudas comuns de publicação. Hoje indicam o manifesto e a versão de cada repositório. Tem ainda um comando de verificação da coerência dos manifestos de projeto dos repositórios de uma pasta (chaves obrigatórias, níveis de evidência e de maturidade, indicador de hardware booleano, versão igual à do ficheiro de empacotamento), com as regras lidas de um ficheiro de configuração. Tem ainda um comando sign para as releases do servidor, do Studio e do ecrã local, e um comando server que lê o estado de saúde, a versão e os nós de um NEXUSWAVE-SERVER em execução. Os seus comandos aes67 enviam e recebem áudio por RTP na forma do AES67 (L16 e L24, SDP, SAP, dois caminhos, RTCP, um relógio PTPv2 por software e correção de desvio); cada função tem o seu interruptor e tudo o que usa a rede vem desligado. Experimentado apenas em loopback, não com equipamento AES67; ver docs/AES67.md.
 
 ## Capturas de ecrã
 

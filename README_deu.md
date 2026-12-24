@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 102 (`unittest`) |
+| Tests | 127 (`unittest`) |
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Kommandozeilenwerkzeuge für Test, Diagnose, Konfiguration und Wartung sowie gemeinsame Release-Hilfen. Heute berichten sie Manifest und Version jedes Repositorys. Außerdem gibt es einen Prüfbefehl für die Konsistenz der Projektmanifeste der Repositorys in einem Ordner (Pflichtschlüssel, Nachweis- und Reifegrade, boolesches Hardware-Kennzeichen, Version gleich der in der Paketierungsdatei), mit Regeln aus einer Konfigurationsdatei. Außerdem gibt es den Befehl sign für die Releases von Server, Studio und lokalem Bildschirm sowie den Befehl server, der Zustand, Version und Knoten eines laufenden NEXUSWAVE-SERVER liest.
+Kommandozeilenwerkzeuge für Test, Diagnose, Konfiguration und Wartung sowie gemeinsame Release-Hilfen. Heute berichten sie Manifest und Version jedes Repositorys. Außerdem gibt es einen Prüfbefehl für die Konsistenz der Projektmanifeste der Repositorys in einem Ordner (Pflichtschlüssel, Nachweis- und Reifegrade, boolesches Hardware-Kennzeichen, Version gleich der in der Paketierungsdatei), mit Regeln aus einer Konfigurationsdatei. Außerdem gibt es den Befehl sign für die Releases von Server, Studio und lokalem Bildschirm sowie den Befehl server, der Zustand, Version und Knoten eines laufenden NEXUSWAVE-SERVER liest. Seine aes67-Befehle senden und empfangen Audio über RTP in der Form von AES67 (L16 und L24, SDP, SAP, zwei Pfade, RTCP, eine PTPv2-Uhr in Software und Driftkorrektur); jede Funktion hat einen Schalter, und alles, was das Netz nutzt, ist ab Werk aus. Nur über die Loopback-Schnittstelle erprobt, nicht mit AES67-Geräten; siehe docs/AES67.md.
 
 ## Bildschirmfotos
 

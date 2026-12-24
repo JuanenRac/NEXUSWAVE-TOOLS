@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 102 (`unittest`) |
+| Tests | 127 (`unittest`) |
 
 ## Vue d'ensemble
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-Des utilitaires en ligne de commande pour tester, diagnostiquer, configurer et entretenir, et des aides communes de publication. Ils indiquent aujourd'hui le manifeste et la version de chaque dépôt. Il propose aussi une commande de vérification de la cohérence des manifestes de projet des dépôts d'un dossier (clés obligatoires, niveaux de preuve et de maturité, indicateur matériel booléen, version égale à celle du fichier de paquetage), avec des règles lues dans un fichier de configuration. Ils ont aussi une commande sign pour les releases du serveur, de Studio et de l'écran local, et une commande server qui lit la santé, la version et les nœuds d'un NEXUSWAVE-SERVER en marche.
+Des utilitaires en ligne de commande pour tester, diagnostiquer, configurer et entretenir, et des aides communes de publication. Ils indiquent aujourd'hui le manifeste et la version de chaque dépôt. Il propose aussi une commande de vérification de la cohérence des manifestes de projet des dépôts d'un dossier (clés obligatoires, niveaux de preuve et de maturité, indicateur matériel booléen, version égale à celle du fichier de paquetage), avec des règles lues dans un fichier de configuration. Ils ont aussi une commande sign pour les releases du serveur, de Studio et de l'écran local, et une commande server qui lit la santé, la version et les nœuds d'un NEXUSWAVE-SERVER en marche. Ses commandes aes67 envoient et reçoivent l'audio sur RTP sous la forme d'AES67 (L16 et L24, SDP, SAP, deux chemins, RTCP, une horloge PTPv2 logicielle et correction de dérive) ; chaque fonction a son interrupteur et tout ce qui utilise le réseau est désactivé à la livraison. Essayé uniquement en boucle locale, pas avec du matériel AES67 ; voir docs/AES67.md.
 
 ## Captures d'écran
 

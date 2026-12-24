@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 102 (`unittest`) |
+| Tests | 127 (`unittest`) |
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-Command line utilities for testing, diagnosis, configuration and maintenance, and shared release helpers. Today it reports the manifest and version of each repository. It also has a check command for the consistency of the project manifests of the repositories in a folder (required keys, evidence and maturity levels, boolean hardware flag, version equal to the packaging file), with the rules read from a configuration file. It also has a sign command for the releases of the server, Studio and the local screen, and a server command that reads the health, version and nodes of a running NEXUSWAVE-SERVER.
+Command line utilities for testing, diagnosis, configuration and maintenance, and shared release helpers. Today it reports the manifest and version of each repository. It also has a check command for the consistency of the project manifests of the repositories in a folder (required keys, evidence and maturity levels, boolean hardware flag, version equal to the packaging file), with the rules read from a configuration file. It also has a sign command for the releases of the server, Studio and the local screen, and a server command that reads the health, version and nodes of a running NEXUSWAVE-SERVER. Its aes67 commands send and receive audio over RTP in the form of AES67 (L16 and L24, SDP, SAP, two paths, RTCP, a PTPv2 clock in software and drift correction); every feature has a switch and everything on the network is off as delivered. Tried on the loopback only, not with AES67 equipment; see docs/AES67.md.
 
 ## Screenshots
 
