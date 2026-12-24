@@ -20,7 +20,7 @@ from pathlib import Path, PurePosixPath
 
 SCHEMA = "nexuswave-backup/1"
 FOLDERS = ("opt/nexuswave/etc", "var/lib/nexuswave")
-SERVICES = ("nexuswave-server", "nexuswave-web", "nexuswave-maintenance")
+SERVICES = ("nexuswave-server", "nexuswave-web", "nexuswave-maintenance", "nexuswave-monitoring")
 MANIFEST = "backup.json"
 MAX_MEMBER_BYTES = 256 * 1024 * 1024
 
