@@ -15,3 +15,5 @@
 |---|---|---|
 | `NEXUSWAVE_READ_TOKEN` | `server` | sent to the server when set |
 | `NEXUSWAVE_UPDATE_KEY` | `sign` | path of the private key file |
+
+`config/aes67.json` holds the switches of the AES67 commands (see [AES67.md](AES67.md)); `NEXUSWAVE_AES67_CONFIG` names another file.

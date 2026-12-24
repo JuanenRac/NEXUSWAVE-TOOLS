@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 
 from nexuswave_tools import backup
+from nexuswave_tools.aes67 import cli as aes67
 from nexuswave_tools.check import CONFIG_FILE, check_folder, load_config
 from nexuswave_tools.report import collect_with_problems
 from nexuswave_tools.server_check import check_server
@@ -94,7 +95,10 @@ def main(argv: list[str] | None = None) -> int:
     keep.add_argument("file", type=Path, help="the archive")
     keep.add_argument("--root", type=Path, default=Path("/"), help="where the folders of the machine start (default /)")
     keep.add_argument("--apply", action="store_true", help="restore: do it; without it only the files are listed")
+    aes67.add_commands(commands)
     args = parser.parse_args(argv)
+    if args.command == "aes67":
+        return aes67.run(args)
     if args.command == "backup":
         return run_backup(args)
     if args.command == "sign":
