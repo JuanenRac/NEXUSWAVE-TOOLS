@@ -6,6 +6,7 @@
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
+- README (eight languages): the number of automated tests is the one the CI of main runs.
 
 ## [0.0.3] - Release signing and checks
 
