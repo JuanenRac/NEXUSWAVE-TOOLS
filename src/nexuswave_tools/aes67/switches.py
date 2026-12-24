@@ -13,7 +13,8 @@ from pathlib import Path
 
 CONFIG_FILE = Path(__file__).resolve().parents[3] / "config" / "aes67.json"
 DEFAULTS = {"send": False, "receive": False, "discover": False, "announce": False, "multicast": False,
-            "dscp": True, "reorder": True, "fill_losses": True, "statistics": True}
+            "dscp": True, "reorder": True, "fill_losses": True, "statistics": True,
+            "ptp": False, "rtcp": False, "redundancy": False, "link_offset": False, "drift_correction": False}
 
 
 def default_file() -> Path:

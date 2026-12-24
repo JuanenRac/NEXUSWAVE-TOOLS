@@ -25,6 +25,7 @@ class Stats:
     duplicates: int = 0
     late: int = 0         # came after being given up
     rejected: int = 0     # not RTP, another payload type or source, or a payload of a wrong length
+    redundant: int = 0    # the copy of a packet that already came by the other path
     restarts: int = 0
     silent_frames: int = 0
     jitter_us: float = 0.0
@@ -52,8 +53,14 @@ class JitterBuffer:
         self._media = 0
         self._sums = [0.0, 0.0, 0.0, 0.0, 0.0]  # count, x, y, xx, xy of arrival against media time
         self._span = 0.0
+        self._paths: dict[int, int] = {}  # the path each recent number came by
+        self.by_path = [0, 0]
 
-    def push(self, data: bytes, arrival_s: float) -> list[int]:
+    def source(self) -> tuple[int | None, int]:
+        """The source being followed and its highest sequence number, extended."""
+        return self._ssrc, max(0, self._highest)
+
+    def push(self, data: bytes, arrival_s: float, path: int = 0) -> list[int]:
         """Takes a datagram and returns the samples that are ready, interleaved."""
         packet = rtp.parse(data)
         if (packet is None or packet.payload_type != self.payload_type or not packet.payload
@@ -73,16 +80,19 @@ class JitterBuffer:
             self.stats.restarts += 1
             self._next, self._highest, self._stamp, self._first = number, number - 1, None, None
             self._given.clear()
-        if number < self._next:
-            if number in self._given:
-                self._given.discard(number)
-                self.stats.late += 1
+        if number < self._next and number in self._given:
+            self._given.discard(number)
+            self.stats.late += 1
+            return out
+        if number < self._next or number in self._held:
+            if self._paths.get(number, path) != path:
+                self.stats.redundant += 1
             else:
                 self.stats.duplicates += 1
             return out
-        if number in self._held:
-            self.stats.duplicates += 1
-            return out
+        self._paths[number] = path
+        self._paths.pop(number - MAX_DEPTH, None)
+        self.by_path[path] += 1
         if self.statistics:
             self._measure(packet.timestamp, arrival_s)
         if number < self._highest:

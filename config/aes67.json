@@ -7,5 +7,10 @@
   "dscp": true,
   "reorder": true,
   "fill_losses": true,
-  "statistics": true
+  "statistics": true,
+  "ptp": false,
+  "rtcp": false,
+  "redundancy": false,
+  "link_offset": false,
+  "drift_correction": false
 }
