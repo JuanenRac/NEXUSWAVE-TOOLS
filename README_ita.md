@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Test | 101 (`unittest`) |
+| Test | 102 (`unittest`) |
 
 ## Panoramica
 
