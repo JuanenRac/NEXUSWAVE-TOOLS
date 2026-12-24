@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- New `aes67` commands: audio over RTP in the form of AES67 (L16 and L24, description, SAP announcement, sender, receiver with a jitter buffer and counts). No PTP. Every feature has a switch and everything that uses the network is off as delivered. Tried on the loopback only, not with AES67 equipment. See `docs/AES67.md`.
 - `sign --monitoring` signs the service package of NEXUSWAVE-MONITORING. `backup restore` also waits for the monitoring service to be stopped.
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.

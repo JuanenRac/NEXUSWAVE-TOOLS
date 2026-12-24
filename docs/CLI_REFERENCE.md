@@ -8,6 +8,8 @@
 
 `python -m nexuswave_tools sign [--server SOURCE] [--studio SOURCE] [--monitoring SOURCE] [--hmi-local SOURCE]` signs the releases; see [SIGNING.md](SIGNING.md).
 
+`python -m nexuswave_tools aes67 {switches|sdp|send|receive|discover}` handles audio over RTP in the form of AES67 (no PTP). Every feature has a switch and everything that uses the network is off as delivered; see [AES67.md](AES67.md).
+
 `python -m nexuswave_tools backup create FILE` keeps the settings (`/opt/nexuswave/etc`: settings, tokens, certificate and its key) and the data (`/var/lib/nexuswave`: nodes, accounts, audit log) of an installed machine; run it as root. The programs are not kept: the installer puts them back. The archive is **not encrypted** and holds secrets: it is created readable by its owner only, never over an existing file, and links are left out. For a copy that does not change while it is read, stop the services first.
 
 `python -m nexuswave_tools backup restore FILE` lists what would be put back; with `--apply` it does it. It refuses while a NEXUSWAVE service runs (`sudo systemctl stop nexuswave-server nexuswave-web nexuswave-maintenance nexuswave-monitoring`), checks every entry before writing any, writes only below the two folders and never through a link, and leaves the files that are not in the backup. Install first on a new machine, so that the service user exists. `--root DIR` works on a folder that stands for the machine. Tried over temporary folders only, not on a real machine.

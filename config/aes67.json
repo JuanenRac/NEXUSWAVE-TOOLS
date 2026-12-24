@@ -1,0 +1,11 @@
+{
+  "send": false,
+  "receive": false,
+  "discover": false,
+  "announce": false,
+  "multicast": false,
+  "dscp": true,
+  "reorder": true,
+  "fill_losses": true,
+  "statistics": true
+}
