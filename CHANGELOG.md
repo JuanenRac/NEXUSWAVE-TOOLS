@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - AES67 reception and safer backup and restore
+
 - A backup whose compressed data is damaged is answered with `BACKUP=FAIL` instead of ending with a traceback.
 - A restore that stops half way no longer leaves the `.restore` file, which can hold a token or a key, next to the destination.
 - `aes67 receive` asks the system for a larger receive buffer (1 MiB), so a busy computer drops fewer packets.
