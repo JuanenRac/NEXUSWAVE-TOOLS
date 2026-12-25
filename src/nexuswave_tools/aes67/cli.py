@@ -415,8 +415,10 @@ def run(args: argparse.Namespace) -> int:
         args.file = args.config or switches.default_file()
         if args.action != "switches":
             args.on = switches.load(args.file)
-        if getattr(args, "seconds", 1.0) <= 0 or getattr(args, "seconds", 1.0) > 86400:
+        if not 0 < getattr(args, "seconds", 1.0) <= 86400:  # "nan" is refused too
             raise UsageError("seconds above 0 and at most a day")
+        if not 0 <= getattr(args, "link_offset", 0.0) <= 60000:
+            raise UsageError("a link offset from 0 to 60000 ms")
         if hasattr(args, "sap_group") and not net.is_group(args.sap_group):
             raise UsageError("the announcement group must be of 239.0.0.0/8")
         return handler(args)
