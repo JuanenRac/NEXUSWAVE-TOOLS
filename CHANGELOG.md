@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- A backup whose compressed data is damaged is answered with `BACKUP=FAIL` instead of ending with a traceback.
+- A restore that stops half way no longer leaves the `.restore` file, which can hold a token or a key, next to the destination.
+- `aes67 receive` asks the system for a larger receive buffer (1 MiB), so a busy computer drops fewer packets.
+- `aes67`: `--seconds nan` and a negative or endless `--link-offset` are refused.
+- More tests: damaged and refused backups, interrupted restores, and the limits of the `aes67` arguments.
 - README (eight languages): the sections on what the repository does today and the number of automated tests are up to date.
 - CI: a push starts the workflows only on `main`, so a pull request is no longer checked twice.
 - New `aes67` commands: audio over RTP in the form of AES67 (L16 and L24, description, SAP announcement, sender, receiver with a jitter buffer and counts). No PTP. Every feature has a switch and everything that uses the network is off as delivered. Tried on the loopback only, not with AES67 equipment. See `docs/AES67.md`.

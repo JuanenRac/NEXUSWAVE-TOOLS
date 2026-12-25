@@ -16,6 +16,9 @@ _LOCAL = tuple(ipaddress.ip_network(net) for net in
 _SCOPED = ipaddress.ip_network("239.0.0.0/8")
 # DSCP AF41, the class AES67 gives to media.
 MEDIA_TOS = 34 << 2
+# Room for the packets that arrive while the program is not scheduled: the default of some systems holds only a few
+# tens of milliseconds of audio.
+RECEIVE_BUFFER = 1 << 20
 
 
 class AddressError(ValueError):
@@ -64,6 +67,7 @@ def receiver(address: str, port: int, interface: str) -> socket.socket:
         local_host(address)
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, RECEIVE_BUFFER)
         if group:
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:

@@ -16,6 +16,7 @@ import shutil
 import stat
 import subprocess
 import tarfile
+import zlib
 from pathlib import Path, PurePosixPath
 
 SCHEMA = "nexuswave-backup/1"
@@ -132,7 +133,7 @@ def read(archive_path: Path) -> list[tuple[tarfile.TarInfo, bytes | None]]:
                 content = archive.extractfile(member).read() if member.isfile() else None
                 entries.append((member, content))
             return entries
-    except (OSError, EOFError, tarfile.TarError, UnicodeDecodeError, json.JSONDecodeError) as error:
+    except (OSError, EOFError, tarfile.TarError, zlib.error, UnicodeDecodeError, json.JSONDecodeError) as error:
         raise BackupError(f"the backup cannot be read: {type(error).__name__}") from None
 
 
@@ -183,9 +184,12 @@ def restore(archive_path: Path, root: Path) -> int:
         temporary = target.with_name(target.name + ".restore")
         temporary.unlink(missing_ok=True)
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
-        with os.fdopen(os.open(temporary, flags, 0o600), "wb") as handle:
-            handle.write(content)
-        _own(temporary, member)
-        os.replace(temporary, target)
+        try:
+            with os.fdopen(os.open(temporary, flags, 0o600), "wb") as handle:
+                handle.write(content)
+            _own(temporary, member)
+            os.replace(temporary, target)
+        finally:
+            temporary.unlink(missing_ok=True)  # a secret is not left in a second file when a step fails
         count += 1
     return count
