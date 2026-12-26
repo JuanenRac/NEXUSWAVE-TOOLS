@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Shared project tool: `ctest` runs with `--no-tests=error`, so a test build that registers no test fails instead of passing.
+- The changelog is no longer merged with `merge=union`, which left entries repeated or in the wrong section.
+
 ## [0.0.4] - AES67 reception and safer backup and restore
 
 - A backup whose compressed data is damaged is answered with `BACKUP=FAIL` instead of ending with a traceback.
