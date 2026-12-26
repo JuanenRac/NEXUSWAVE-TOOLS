@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
+- Fixed: `check` accepts the maturity levels the manifests use (`scaffolding`, `functional`, `established`, `production`).
 - Shared project tool: `ctest` runs with `--no-tests=error`, so a test build that registers no test fails instead of passing.
 - The changelog is no longer merged with `merge=union`, which left entries repeated or in the wrong section.
 

@@ -129,7 +129,7 @@ class ConsistencyLimitsTest(Base):
                 self.assertEqual(found == [], expected_ok, f"{maturity}/{evidence}: {found}")
 
     def test_maturity_without_a_rule_allows_any_evidence(self):
-        self.assertEqual(check_manifest(self.repo(manifest={**GOOD, "maturity": "beta", "evidence": "field"}),
+        self.assertEqual(check_manifest(self.repo(manifest={**GOOD, "maturity": "established", "evidence": "field"}),
                                         self.config), [])
 
     def test_several_problems_come_in_a_fixed_order(self):
